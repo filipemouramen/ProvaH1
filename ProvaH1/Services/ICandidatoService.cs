@@ -1,6 +1,5 @@
 ﻿using ProvaH1.Models;
 
-
 namespace ProvaH1.Services
 {
     public interface ICandidatoService

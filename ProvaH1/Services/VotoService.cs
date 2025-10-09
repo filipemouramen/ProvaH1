@@ -8,7 +8,7 @@ namespace ProvaH1.Services
     {
         private readonly IVotoRepository _votoRepository;
 
-        public VotoService(IVotoService votoRepository)
+        public VotoService(IVotoRepository votoRepository)
         {
             _votoRepository = votoRepository;
         }

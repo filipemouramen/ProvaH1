@@ -20,7 +20,6 @@ namespace ProvaH1.Controllers
             _votoService = votoService;
         }
 
-        // agora vou fazer os métodos para add os candidatos
 
         [HttpPost("candidatos")]
         public IActionResult AdicionarCandidato([FromBody] Candidato candidato)
@@ -33,7 +32,6 @@ namespace ProvaH1.Controllers
             return Ok(resultado);
         }
 
-        // estou listando os candidatos
 
         [HttpGet("candidatos")]
         public IActionResult ObterCandidatos()
@@ -41,7 +39,6 @@ namespace ProvaH1.Controllers
             return Ok(_candidatoService.ObterTodos());
         }
 
-        // registrando o voto dos candidatos
 
         [HttpPost]
         public async Task<IActionResult> RegistrarVoto([FromBody] Voto voto)
@@ -61,8 +58,6 @@ namespace ProvaH1.Controllers
                 return StatusCode(500, "Ocorreu um erro interno ao registrar o voto.");
             }
         }
-
-        // obtendo os votos dos candidatos
 
         [HttpGet("votos/{numeroCandidato}")]
         public IActionResult ObterVotosPorCandidato(int numeroCandidato)
