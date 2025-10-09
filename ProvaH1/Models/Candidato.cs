@@ -24,17 +24,4 @@ namespace ProvaH1.Models
         [Range(10, 99, ErrorMessage = "Número do candidato deve ser entre 10 e 99.")]
         public int Numero { get; set; }
     }
-
-    public class Voto
-    {
-        [Required]
-        public string RAAluno { get; set; }
-
-        [Required]
-        public DateTime DataVoto { get; set; } = DateTime.Now;
-
-        [Required]
-        [Range(10, 99, ErrorMessage = "Número do candidato inválido.")]
-        public int NumeroCandidato { get; set; }
-    }
 }

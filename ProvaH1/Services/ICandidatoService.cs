@@ -5,7 +5,7 @@ namespace ProvaH1.Services
 {
     public interface ICandidatoService
     {
-        public List<Candidato> ObterTodos();
-        public void Adicionar(Candidato candidato);
+        List<Candidato> ObterTodos();
+        Candidato Adicionar(Candidato candidato);
     }
 }

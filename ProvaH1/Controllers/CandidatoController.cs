@@ -11,25 +11,37 @@ namespace ProvaH1.Controllers
     [ApiController]
     public class CandidatoController : ControllerBase
     {
-        private ICandidatoService _candidatoService;
+        private readonly ICandidatoService _candidatoService;
+        private readonly IVotoService _votoService;
 
-        public CandidatoController(ICandidatoService candidatoService)
+        public CandidatoController(ICandidatoService candidatoService, IVotoService votoService)
         {
             _candidatoService = candidatoService;
+            _votoService = votoService;
         }
 
-        [HttpGet]
-        public IActionResult Get()
+        // agora vou fazer os métodos para add os candidatos
+
+        [HttpPost("candidatos")]
+        public IActionResult AdicionarCandidato([FromBody] Candidato candidato)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var resultado = _candidatoService.Adicionar(candidato);
+
+            return Ok(resultado);
+        }
+
+        // estou listando os candidatos
+
+        [HttpGet("candidatos")]
+        public IActionResult ObterCandidatos()
         {
             return Ok(_candidatoService.ObterTodos());
         }
 
-        private readonly IVotoService _votoService;
-
-        public CandidatoController(IVotoService votoService)
-        {
-            _votoService = votoService;
-        }
+        // registrando o voto dos candidatos
 
         [HttpPost]
         public async Task<IActionResult> RegistrarVoto([FromBody] Voto voto)
@@ -48,6 +60,15 @@ namespace ProvaH1.Controllers
             {
                 return StatusCode(500, "Ocorreu um erro interno ao registrar o voto.");
             }
+        }
+
+        // obtendo os votos dos candidatos
+
+        [HttpGet("votos/{numeroCandidato}")]
+        public IActionResult ObterVotosPorCandidato(int numeroCandidato)
+        {
+            var votos = _votoService.ObterVotos(numeroCandidato);
+            return Ok(votos);
         }
     }
 }

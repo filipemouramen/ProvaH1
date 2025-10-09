@@ -5,9 +5,9 @@ namespace ProvaH1.Repositories
 {
     public interface ICandidatoRepository
     {
-        public List<Candidato> ObterTodos();
-        public void Adicionar(Candidato _candidato);
+        List<Candidato> ObterTodos();
+        void Adicionar(Candidato _candidato);
 
-
+        Candidato ExisteNumCandidato(int numero);
     }
 }

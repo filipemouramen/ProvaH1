@@ -6,17 +6,22 @@ namespace ProvaH1.Services
 {
     public class VotoService : IVotoService
     {
-        private static readonly List<Voto> _votos = new List<Voto>();
+        private readonly IVotoRepository _votoRepository;
 
-        public async Task RegistrarVoto(Voto voto)
+        public VotoService(IVotoService votoRepository)
         {
-            _votos.Add(voto);
+            _votoRepository = votoRepository;
+        }
+
+        public async Task RegistrarVoto(Voto _voto)
+        {
+            _votoRepository.Adicionar(_voto);
             await Task.CompletedTask;
         }
 
         public List<Voto> ObterVotos(int NumeroCandidato)
         {
-            throw new NotImplementedException();
+            return _votoRepository.ObterVotos().Where(v => v.NumeroCandidato == NumeroCandidato).ToList();
         }
     }
 }
